@@ -208,8 +208,8 @@ export default function Home() {
   };
 
   const isDemoUser =
-    user?.signInDetails?.loginId === "demoaccount@dotung.site" ||
-    user?.username === "demoaccount@dotung.site" ||
+    user?.signInDetails?.loginId === "demo@dotung.dev" ||
+    user?.username === "demo@dotung.dev" ||
     (process.env.NEXT_PUBLIC_GUEST_EMAIL &&
       user?.signInDetails?.loginId === process.env.NEXT_PUBLIC_GUEST_EMAIL);
 
