@@ -14,7 +14,7 @@ Below is the conceptual architecture of the deployed Task Manager application.
 
 
 **Core Components Description:**
-* **Frontend Layer:** Custom domain `dotung.site` served via **CloudFront** (CDN) with origin in **S3 Bucket** (`dnt-nextjs-task-manager-frontend`), strictly secured by Origin Access Control (OAC) to prevent direct public access.
+* **Frontend Layer:** Custom domain `tasks.dotung.dev` served via **CloudFront** (CDN) with origin in **S3 Bucket** (`dnt-nextjs-task-manager-frontend`), strictly secured by Origin Access Control (OAC) to prevent direct public access.
 * **Authentication Layer:** Amazon Cognito User Pool handling user registration, authentication, and JWT issuance.
 * **API & Routing Layer:** Amazon API Gateway serving as the entry point, routing all incoming requests to the compute layer.
 * **Compute Layer:** A single AWS Lambda function (`dnt-nextjs-task-manager-crud-lambda`) handling all backend logic, routing, and CRUD operations embedded within the Next.js framework.
@@ -46,7 +46,7 @@ Below is the core data flow.
 | **Amazon Cognito** | `dnt-nextjs-task-manager-user-pool` (`us-east-1_ZwwWbcexW`) | User Authentication |
 | **CloudFront** | `dnt-nextjs-task-manager-dev-website` (`E1ZKXRDUBRCLCK`) | Distribution: `d2qbjxgo2qsmoa.cloudfront.net` |
 | **Amazon S3** | `dnt-nextjs-task-manager-frontend` | Static Web Hosting Origin |
-| **Route 53** | `dotung.site` | Custom Domain Management |
+| **Cloudflare DNS** | `tasks.dotung.dev` | Custom Domain Management |
 | **AWS IAM** | `dnt-nextjs-task-manager-crud-lambda-role-u6qddxbh` | Lambda Execution Role |
 | **AWS CloudWatch** | `/aws/lambda/dnt-nextjs-task-manager-crud-lambda` | Log Group |
 
@@ -63,7 +63,7 @@ Below is the core data flow.
     "frontend_cdn": {
       "type": "AWS::CloudFront::Distribution",
       "id": "E1ZKXRDUBRCLCK",
-      "domain": "dotung.site",
+      "domain": "tasks.dotung.dev",
       "origin_s3": "dnt-nextjs-task-manager-frontend"
     },
     "compute": {

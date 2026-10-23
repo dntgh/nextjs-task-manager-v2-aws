@@ -102,7 +102,7 @@ The application is deployed on AWS with the following serverless architecture:
 **Frontend:**
 *   **Hosting**: Amazon S3 (`dnt-nextjs-task-manager-frontend`) for static web hosting
 *   **CDN**: CloudFront (`dnt-nextjs-task-manager-dev-website`) for global content delivery
-*   **Domain**: Route 53 (`dotung.site`) for custom domain management
+*   **Domain**: Cloudflare (`tasks.dotung.dev`) for domain registration and DNS
 
 **Backend:**
 *   **API Gateway**: REST API (`dnt-nextjs-task-manager-api`) for request routing and JWT validation
