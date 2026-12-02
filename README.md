@@ -49,7 +49,6 @@ Get the project up and running locally by following these steps:
     git clone https://github.com/dntgh/nextjs-task-manager-v2-aws.git
     cd nextjs-task-manager-v2-aws/
     ```
-    *(Lưu ý: Bạn hãy kiểm tra lại URL github này xem đã đúng username của bạn chưa nhé)*
 
 2.  **Install Dependencies**:
     ```bash
